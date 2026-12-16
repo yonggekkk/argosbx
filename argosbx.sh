@@ -2515,7 +2515,13 @@ dns:
     - "time.*.gov"
     - "pool.ntp.org"
     - "localhost.work.weixin.qq.com"
-  default-nameserver: ["223.5.5.5", "119.29.29.29"]
+  direct-nameserver:
+    - "https://223.5.5.5/dns-query"
+    - "https://doh.pub/dns-query"
+  nameserver-policy:
+    "geosite:cn,private":
+      - "https://223.5.5.5/dns-query"
+      - "https://doh.pub/dns-query"
   nameserver:
     - "https://1.1.1.1/dns-query"
     - "https://8.8.8.8/dns-query"
@@ -2549,8 +2555,9 @@ proxy-groups:
     - DIRECT
     $clgz
 rules:
-  - GEOIP,LAN,DIRECT
+  - GEOSITE,private,DIRECT
   - GEOSITE,CN,DIRECT
+  - GEOIP,LAN,DIRECT,no-resolve
   - GEOIP,CN,DIRECT
   - MATCH,🌍选择代理节点
 EOF
